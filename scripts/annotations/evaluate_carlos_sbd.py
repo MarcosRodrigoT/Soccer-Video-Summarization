@@ -21,6 +21,11 @@ Matching (one-to-one, greedy by distance):
   that fall inside an already-matched gradual are ignored instead.
   SportSBD reports its boundaries on a 4-frame grid (window centres, stride 4),
   0-3 frames before the annotated cut, so it is also scored with tol = 3.
+Per-type precision: a matched detection counts for the type of the annotated
+transition it hits. A false detection is assigned the type the detector reports
+(SportSBD: hard -> cut, fadein / logo -> gradual; our detector marks a cut as a
+1-frame gap between shots) or, for TransNetV2 and PySceneDetect, which do not
+report it, its span: up to 2 frames -> cut, longer -> gradual.
 
 Play/no-play: for each GT shot, average people count of the pipeline
 (results_hr/per_match/<m>/player_counts.csv, every 5th frame) over the shot;
@@ -81,6 +86,15 @@ def detections(shots_csv, S, E):
     return out, sh
 
 
+def det_types(method, match_id, dets):
+    """'cut' or 'gradual' for each detection interval (see module docstring)."""
+    if method == "sportsbd":
+        lab = {d["frame_idx"]: d["predicted_class"] for d in json.load(
+            open(Path(METHODS[method]) / match_id / "sportsbd_detections.json"))}
+        return ["cut" if lab.get(lo) == "hard" else "gradual" for lo, _hi in dets]
+    return ["cut" if hi - lo + 1 <= 2 else "gradual" for lo, hi in dets]
+
+
 def match(gts, dets, tol, dup_ok):
     pairs = []
     for gi, (kind, s, e) in enumerate(gts):
@@ -133,12 +147,16 @@ def main():
             key = f"tol{tol}{'_dupok' if dup_ok else ''}"
             out["sbd"][key] = {}
             for m, root in METHODS.items():
-                tot = {"tp": 0, "fp": 0, "fn": 0, "cut_hit": 0, "n_cut": 0, "grad_hit": 0, "n_gradual": 0}
+                tot = {"tp": 0, "fp": 0, "fn": 0, "cut_hit": 0, "n_cut": 0, "grad_hit": 0, "n_gradual": 0,
+                       "fp_cut": 0, "fp_gradual": 0}
                 per = {}
                 for d in sessions:
                     S, E, gts, _ = gt_from_session(d)
                     dets, _ = detections(shots_csv(m, d["match_id"]), S, E)
                     r = match(gts, dets, tol, dup_ok)
+                    ty = dict(zip(dets, det_types(m, d["match_id"], dets)))
+                    for fpd in r["fp_frames"]:
+                        tot["fp_cut" if ty[fpd] == "cut" else "fp_gradual"] += 1
                     per[d["match_id"]] = {k: r[k] for k in ("tp", "fp", "fn")} | {
                         "fp_frames": r["fp_frames"], "fn_items": r["fn_items"]}
                     for k in ("tp", "fp", "fn"):
@@ -146,6 +164,9 @@ def main():
                     tot["cut_hit"] += round((r["recall_cut"] or 0) * r["n_cut"]); tot["n_cut"] += r["n_cut"]
                     tot["grad_hit"] += round((r["recall_gradual"] or 0) * r["n_gradual"]); tot["n_gradual"] += r["n_gradual"]
                 p, rc, f1 = prf(tot)
+                for t, hit, n in (("cut", "cut_hit", "n_cut"), ("gradual", "grad_hit", "n_gradual")):
+                    pt, rt, ft = prf({"tp": tot[hit], "fp": tot[f"fp_{t}"], "fn": tot[n] - tot[hit]})
+                    tot |= {f"precision_{t}": pt, f"f1_{t}": ft}
                 out["sbd"][key][m] = {**tot, "precision": p, "recall": rc, "f1": f1,
                                       "recall_cut": tot["cut_hit"] / tot["n_cut"],
                                       "recall_gradual": tot["grad_hit"] / tot["n_gradual"], "per_match": per}
@@ -198,7 +219,9 @@ def main():
         print(f"--- SBD {key}")
         for m, r in out["sbd"][key].items():
             print(f"  {m:14s} TP {r['tp']:3d} FP {r['fp']:3d} FN {r['fn']:3d}  P {r['precision']:.3f} "
-                  f"R {r['recall']:.3f} F1 {r['f1']:.3f}  R_cut {r['recall_cut']:.3f} R_grad {r['recall_gradual']:.3f}")
+                  f"R {r['recall']:.3f} F1 {r['f1']:.3f}  cut P/R/F1 {r['precision_cut']:.3f}/{r['recall_cut']:.3f}/"
+                  f"{r['f1_cut']:.3f}  grad P/R/F1 {r['precision_gradual']:.3f}/{r['recall_gradual']:.3f}/"
+                  f"{r['f1_gradual']:.3f}  FP cut/grad {r['fp_cut']}/{r['fp_gradual']}")
     for k in ("all_shots", "long_shots"):
         r = out["play"][k]
         print(f"--- play {k}: n {r['n']} TP {r['tp']} FP {r['fp']} FN {r['fn']} TN {r['tn']}  "
