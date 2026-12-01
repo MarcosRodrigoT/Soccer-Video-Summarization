@@ -1173,11 +1173,10 @@ class ScoreboardDetector:
                 continue
 
             total_diff = home_diff + away_diff
-            # Reject large jumps — these are stat overlay artifacts (possession,
-            # throws, etc.) that survived median filtering and majority voting.
-            # Allow small jumps (≤2 total) for rapid successive goals that the
-            # temporal smoothing might merge into a single transition.
-            if total_diff == 0 or total_diff > 2:
+            # Maximum-jump constraint (J_max = 1 goal): accept only single-goal
+            # steps. Larger jumps are stat overlay artifacts (possession, throws,
+            # etc.) that survived median filtering and majority voting.
+            if total_diff == 0 or total_diff > 1:
                 continue
 
             # Forward persistence check: verify the new score persists
