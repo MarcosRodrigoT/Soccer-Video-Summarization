@@ -34,6 +34,8 @@ least D_shot (4 s), the only ones the assembly stage classifies, plus a
 frame-level agreement of the pipeline's own play long shots with GT play.
 
     python scripts/annotations/evaluate_carlos_sbd.py --out annotations_v2/results_sbd_play.json
+    python scripts/annotations/evaluate_carlos_sbd.py --only Match1 ... Match25 --out annotations_v2/results_sbd_play_laliga.json
+    python scripts/annotations/evaluate_carlos_sbd.py --only PL1 SA1 --out annotations_v2/results_sbd_play_other_leagues.json
 """
 
 import argparse
@@ -136,8 +138,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sessions", default="annotations_v2/sbd")
     ap.add_argument("--out", default="annotations_v2/results_sbd_play.json")
+    ap.add_argument("--only", nargs="+", default=None,
+                    help="evaluate only these matches (e.g. the 25 LaLiga matches, or PL1 SA1)")
     args = ap.parse_args()
     sessions = [json.load(open(f)) for f in sorted(Path(args.sessions).glob("*.json"))]
+    if args.only:
+        sessions = [d for d in sessions if d["match_id"] in args.only]
     # Only sessions whose detector outputs all exist (TransNetV2 / PySceneDetect may still be running).
     sessions = [d for d in sessions if all(shots_csv(m, d["match_id"]).exists() for m in METHODS)]
     out = {"sessions": [d["session_id"] for d in sessions], "sbd": {}, "play": {}}
