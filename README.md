@@ -90,18 +90,18 @@ End-to-end, 25 LaLiga matches (`results_hr_10s/aggregate/end_to_end_summary.json
 | Mean clip IoU | 0.98 |
 | Compression | > 99% |
 
-Component level, 27 annotated 5-min windows (`annotations_v2/results_sbd_play.json`; 765 transitions, 790 shots):
+Component level, 25 annotated 5-min windows of the LaLiga corpus (`annotations_v2/results_sbd_play_laliga.json`; 707 transitions, 731 shots):
 
-| Shot boundary detector | Precision | Recall | F1 | Recall (cuts) | Recall (gradual) |
+| Shot boundary detector | P (all) | R (all) | F1 (all) | F1 (cuts) | F1 (gradual) |
 |---|---|---|---|---|---|
-| Ours | 0.94 | 0.98 | 0.96 | 1.00 | 0.95 |
-| TransNetV2 | 1.00 | 0.80 | 0.89 | 0.98 | 0.42 |
-| SportSBD* | 0.98 | 0.91 | 0.95 | 0.97 | 0.79 |
-| PySceneDetect | 0.75 | 0.85 | 0.80 | 0.94 | 0.67 |
+| Ours | 0.94 | 0.98 | 0.96 | 0.99 | 0.88 |
+| TransNetV2 | 1.00 | 0.80 | 0.89 | 0.99 | 0.56 |
+| SportSBD* | 0.98 | 0.91 | 0.94 | 0.98 | 0.85 |
+| PySceneDetect | 0.74 | 0.85 | 0.79 | 0.79 | 0.81 |
 
-*SportSBD reports its boundaries on a 4-frame grid, 0–3 frames before the cut, so it is matched within ±3 frames; the other detectors within ±2 frames.
+*SportSBD reports its boundaries on a 4-frame grid, 0–3 frames before the cut, so it is matched within ±3 frames; the other detectors within ±2 frames. The windows of the two extra matches (PL1, SA1) are evaluated separately (`results_sbd_play_other_leagues.json`), and all 27 together in `results_sbd_play.json`.
 
-The play / no-play decision reaches a precision of 0.93 and a recall of 1.00 over all annotated shots. On the Premier League and Serie A matches, run with the same parameters, all 16 goals are found (`results_other_leagues/evaluation_summary.json`). The Bundesliga and Ligue 1 broadcasts in `results_other_leagues/` were processed but have no ground truth.
+The play / no-play decision reaches a precision of 0.93 and a recall of 1.00 over the annotated shots of the LaLiga windows. On the Premier League and Serie A matches, run with the same parameters, all 16 goals are found (`results_other_leagues/evaluation_summary.json`). The Bundesliga and Ligue 1 broadcasts in `results_other_leagues/` were processed but have no ground truth.
 
 ## Repository layout
 
