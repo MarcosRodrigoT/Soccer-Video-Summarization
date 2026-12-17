@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below (accepted in Multimedia Systems; DOI pending)."
+title: "Goal-Centered Soccer Highlights from Full-Length Broadcasts"
+repository-code: "https://github.com/MarcosRodrigoT/Soccer-Video-Summarization"
+authors:
+  - family-names: Rodrigo
+    given-names: Marcos
+  - family-names: Cuevas
+    given-names: Carlos
+  - family-names: García
+    given-names: Narciso
+preferred-citation:
+  type: article
+  title: "Broadcast-State-Guided Generation of Goal-Centered Soccer Highlights from Full-Length Match Videos"
+  authors:
+    - family-names: Rodrigo
+      given-names: Marcos
+    - family-names: Cuevas
+      given-names: Carlos
+    - family-names: García
+      given-names: Narciso
+  journal: "Multimedia Systems"
+  publisher:
+    name: "Springer Nature"
+  year: 2026
+  notes: "Accepted for publication. Volume, pages and DOI pending."

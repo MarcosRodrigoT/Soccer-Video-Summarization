@@ -2,6 +2,8 @@
 
 Code, ground truth and results of the paper *"Broadcast-State-Guided Generation of Goal-Centered Soccer Highlights from Full-Length Match Videos"* (M. Rodrigo, C. Cuevas, N. García; Universidad Politécnica de Madrid).
 
+> **Accepted in *Multimedia Systems* (Springer Nature), 2026.** The DOI and the final reference will be added here once the article is published. See [Citation](#citation).
+
 Given a full-length broadcast, the pipeline returns one short clip per goal: the final seconds of the live play that leads to it. It needs no event-level training data. Goals are located by reading the on-screen scoreboard, and the clip is taken from the wide-angle play shot that precedes the score update.
 
 ## Pipeline
@@ -118,3 +120,19 @@ results_sbd/             TransNetV2, SportSBD and PySceneDetect outputs and thei
 results_other_leagues/   cross-league runs and evaluation
 docs/                    documentation figures and package versions
 ```
+
+## Citation
+
+If you find our work useful in your research, please cite:
+
+```bibtex
+@article{rodrigo2026soccer,
+  title   = {Broadcast-State-Guided Generation of Goal-Centered Soccer Highlights from Full-Length Match Videos},
+  author  = {Marcos Rodrigo, Carlos Cuevas, and Narciso García},
+  journal = {Multimedia Systems},
+  year    = {2026},
+  note    = {Accepted for publication}
+}
+```
+
+Volume, pages and DOI will be added once the article is published.
