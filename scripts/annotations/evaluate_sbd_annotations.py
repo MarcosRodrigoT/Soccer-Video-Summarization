@@ -33,9 +33,9 @@ predicted play if >= tau_play (5). Reported for all shots and for shots of at
 least D_shot (4 s), the only ones the assembly stage classifies, plus a
 frame-level agreement of the pipeline's own play long shots with GT play.
 
-    python scripts/annotations/evaluate_carlos_sbd.py --out annotations_v2/results_sbd_play.json
-    python scripts/annotations/evaluate_carlos_sbd.py --only Match1 ... Match25 --out annotations_v2/results_sbd_play_laliga.json
-    python scripts/annotations/evaluate_carlos_sbd.py --only PL1 SA1 --out annotations_v2/results_sbd_play_other_leagues.json
+    python scripts/annotations/evaluate_sbd_annotations.py --out annotations_v2/results_sbd_play.json
+    python scripts/annotations/evaluate_sbd_annotations.py --only Match1 ... Match25 --out annotations_v2/results_sbd_play_laliga.json
+    python scripts/annotations/evaluate_sbd_annotations.py --only PL1 SA1 --out annotations_v2/results_sbd_play_other_leagues.json
 """
 
 import argparse

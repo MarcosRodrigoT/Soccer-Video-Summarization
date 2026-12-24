@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the unchanged pipeline on the cross-league matches (reviewer R1.5).
+"""Run the unchanged pipeline on the cross-league matches.
 
 Same configuration and parameters as the LaLiga corpus (default_hr_10s.yaml).
 PL1 and SA1 are evaluated against their frame-level ground truth with

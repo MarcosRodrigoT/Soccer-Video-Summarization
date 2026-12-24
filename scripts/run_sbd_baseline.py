@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run an off-the-shelf shot boundary detector on full matches (reviewer R1.2).
+"""Run an off-the-shelf shot boundary detector on full matches.
 
 Writes, per match, a shot_boundaries.csv in the pipeline's own format, so the
 rest of the pipeline can be re-run with the alternative shot list:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare detector inference setups on Match1 (reviewer comment R1.4).
+"""Compare detector inference setups on Match1.
 
 Reads the runtime_substages.json of each variant and writes
 results_hr/runtime_analysis_rev/variants_summary.json with, per variant:

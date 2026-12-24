@@ -811,7 +811,7 @@ function describeTr(st, t) {
     : `la gradual ${C.fmt.time(t.start, st.fps)} → ${C.fmt.time(t.end, st.fps)}`;
 }
 
-// Misma validación que el servidor (store.validate_session), con mensajes para Carlos.
+// Misma validación que el servidor (store.validate_session), con mensajes para el anotador.
 function validate(st, trs) {
   const { S, E, fps } = st;
   for (const t of trs) {

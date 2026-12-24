@@ -1,4 +1,4 @@
-# Cross-league test matches (reviewer comment R1.5), official league channels on YouTube.
+# Cross-league test matches, from the official league channels on YouTube.
 # video_dir is relative to data_dir of the pipeline config.
 matches:
   PL1:

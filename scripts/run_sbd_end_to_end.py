@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end results with alternative shot boundary detectors (reviewer R1.2).
+"""End-to-end results with alternative shot boundary detectors.
 
 For each detector in results_sbd/<method>/per_match/<match>/shot_boundaries.csv,
 the shot list of the pipeline is replaced by the detector's one and only the

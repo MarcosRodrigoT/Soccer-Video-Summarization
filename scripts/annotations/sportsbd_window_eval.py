@@ -6,7 +6,7 @@ Reads results_sbd/sportsbd/annotated_windows/stride<N>/*.json
 results_sbd/sportsbd/annotated_windows/window_eval.json with
   * offset_cuts: histogram of (closest detection - annotated cut frame) for
     every annotated cut with a detection within 6 frames, per stride;
-  * by_tolerance: P / R / F1 with the matching of evaluate_carlos_sbd.py
+  * by_tolerance: P / R / F1 with the matching of evaluate_sbd_annotations.py
     (gradual hits ignored when duplicated) for tol = 0, 1, 2, 3, 5 (stride 4).
 With stride 4 the detections lie 0-3 frames before the cut (4-frame grid);
 with stride 1 they still lie 1-3 frames before it, because the NMS keeps the
@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from evaluate_carlos_sbd import gt_from_session, match, prf  # noqa: E402
+from evaluate_sbd_annotations import gt_from_session, match, prf  # noqa: E402
 
 W = ROOT / "results_sbd" / "sportsbd" / "annotated_windows"
 

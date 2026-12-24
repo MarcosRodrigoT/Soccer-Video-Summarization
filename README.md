@@ -66,7 +66,7 @@ python scripts/run_tail_sweep.py
 
 # Component-level evaluation on the annotated windows
 python scripts/run_sbd_baseline.py --method transnetv2      # also: pyscenedetect, sportsbd
-python scripts/annotations/evaluate_carlos_sbd.py
+python scripts/annotations/evaluate_sbd_annotations.py
 python scripts/run_sbd_end_to_end.py --methods ours transnetv2 pyscenedetect sportsbd
 
 # Premier League and Serie A matches

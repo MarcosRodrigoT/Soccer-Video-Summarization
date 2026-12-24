@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Sensitivity of the end-to-end results to the clip length Delta_tail
-(reviewer comment R1.1).
+"""Sensitivity of the end-to-end results to the clip length Delta_tail.
 
 Re-runs only highlight assembly and evaluation for several values of
 ``goal_clip_max_duration``, reusing the cached shot boundaries, player

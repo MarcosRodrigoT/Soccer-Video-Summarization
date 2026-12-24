@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scoreboard-update delay analysis (reviewer comment R1.1).
+"""Scoreboard-update delay analysis.
 
 For every ground-truth goal, the delay is measured between the end of the
 live goal-leading shot (``end_frame_shot``, the cut to celebration/replay)
