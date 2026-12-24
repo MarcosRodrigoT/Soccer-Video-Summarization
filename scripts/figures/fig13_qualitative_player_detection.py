@@ -218,4 +218,6 @@ def build_figure():
 
 if __name__ == "__main__":
     fig = build_figure()
+    # The raw frames show spectators' faces: the published figure
+    # (docs/figures/qualitative_player_detection_anonymized.pdf) has them pixelated, and this output is not committed.
     save_figure(fig, "qualitative_player_detection", also_png=True)

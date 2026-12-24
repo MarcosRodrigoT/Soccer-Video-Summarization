@@ -60,3 +60,6 @@ annotations_v2/logs/
 
 # Local link to the broadcast videos (data_dir in config/*.yaml)
 data/videos
+
+# Player-detection figure with unpixelated faces (the committed version is *_anonymized)
+docs/figures/qualitative_player_detection.*
