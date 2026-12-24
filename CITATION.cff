@@ -3,6 +3,13 @@ message: "If you use this code or data, please cite the paper below (accepted in
 title: "Goal-Centered Soccer Highlights from Full-Length Broadcasts"
 repository-code: "https://github.com/MarcosRodrigoT/Soccer-Video-Summarization"
 license: MIT
+keywords:
+  - "sports video summarization"
+  - "broadcast video analysis"
+  - "goal event detection"
+  - "scoreboard OCR"
+  - "temporal video segmentation"
+  - "highlight generation"
 authors:
   - family-names: Rodrigo
     given-names: Marcos
