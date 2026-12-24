@@ -1,8 +1,8 @@
 #!/bin/bash
 # Clean wall-clock timing of the three shot boundary detectors on Match1
-# (run one after another on an otherwise idle machine; R1.2).
+# (run one after another on an otherwise idle machine).
 set -e
-cd /home/mrt/Projects/Soccer-Video-Summarization
+cd "$(dirname "$0")/.."
 source venv/bin/activate
 OUT=results_sbd/timing_match1
 mkdir -p $OUT
@@ -11,7 +11,7 @@ import json, time, glob
 from soccer_summarization.config import PipelineConfig
 from soccer_summarization.shot_segmentation import ShotSegmenter
 cfg = PipelineConfig.from_yaml("config/default_hr.yaml")
-v = glob.glob("/mnt/Data-fast/mrt/lf/SoccerNetClip10Videos/Laliga_HR/Match1/*.mp4")[0]
+v = glob.glob(cfg.data_dir + "/Laliga_HR/Match1/*.mp4")[0]
 t0 = time.perf_counter(); shots, _ = ShotSegmenter(cfg.shot_segmentation).run(v); t = time.perf_counter() - t0
 print(json.dumps({"method": "ours", "seconds": t, "num_shots": len(shots), "device": "CPU (32 processes)"}))
 PY

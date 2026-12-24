@@ -56,5 +56,5 @@ evaluation:
   tolerance_window: 30.0
   goal_gap_threshold: 30.0
 
-data_dir: "/mnt/Data-fast/mrt/lf/SoccerNetClip10Videos"
+data_dir: "data/videos"          # root of the broadcast videos (see README, Data)
 results_dir: "results_hr_10s"

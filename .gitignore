@@ -57,3 +57,6 @@ results_sbd/timing_match1/*/
 # Annotator runtime files (annotations themselves are tracked)
 annotations_v2/cache/
 annotations_v2/logs/
+
+# Local link to the broadcast videos (data_dir in config/*.yaml)
+data/videos

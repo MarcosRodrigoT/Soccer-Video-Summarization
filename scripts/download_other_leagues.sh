@@ -1,11 +1,12 @@
 #!/bin/bash
-# Download the cross-league test matches (reviewer comment R1.5) from the
+# Download the cross-league test matches from the
 # official league channels on YouTube, with the same settings as the
 # LaLiga corpus (H.264 video <= 1080p + best audio, merged to mp4).
 # Videos at 50 fps are resampled to 25 fps like the rest of the corpus.
 set -e
-source /home/mrt/Projects/Soccer-Video-Summarization/venv/bin/activate
-OUTDIR="/mnt/Data-fast/mrt/lf/SoccerNetClip10Videos/OtherLeagues_HR"
+cd "$(dirname "$0")/.."
+source venv/bin/activate
+OUTDIR="${DATA_DIR:-data/videos}/OtherLeagues_HR"   # data_dir of the configs
 
 declare -A MATCHES=(
     ["PL1"]="X6VNTk-Vl5w"      # Premier League 2014/15: Tottenham 5-3 Chelsea

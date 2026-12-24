@@ -100,7 +100,7 @@ class PipelineConfig:
     evaluation: EvaluationConfig = field(default_factory=EvaluationConfig)
 
     # Global paths
-    data_dir: str = "/mnt/Data-fast/mrt/lf/SoccerNetClip10Videos"
+    data_dir: str = "data/videos"
     results_dir: str = "results"
 
     @classmethod

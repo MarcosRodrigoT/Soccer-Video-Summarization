@@ -26,7 +26,7 @@ from _style import save_figure, set_paper_style
 
 PROJECT = Path(__file__).resolve().parents[2]
 RESULTS = PROJECT / "results_hr" / "per_match"
-VIDEOS_ROOT = Path("/mnt/Data-fast/mrt/lf/SoccerNetClip10Videos/Laliga_HR")
+VIDEOS_ROOT = PROJECT / "data/videos/Laliga_HR"
 
 # bbox coordinates in scoreboard_region.json are already in full 1080p
 # resolution (same as the IQR map), so no rescaling is needed.

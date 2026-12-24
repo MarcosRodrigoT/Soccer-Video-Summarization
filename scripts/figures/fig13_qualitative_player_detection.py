@@ -22,7 +22,7 @@ from _style import save_figure, set_paper_style
 
 PROJECT = Path(__file__).resolve().parents[2]
 MATCH_DIR = PROJECT / "results_hr" / "per_match" / "Match1"
-VIDEO = Path("/mnt/Data-fast/mrt/lf/SoccerNetClip10Videos/Laliga_HR/Match1/"
+VIDEO = Path(PROJECT / "data/videos/Laliga_HR/Match1/"
              "Valencia CF - FC Barcelona (2-3) LALIGA 2013⧸2014 FULL MATCH "
              "[Qzrg3QDmQ4k].mp4")
 MODEL_PATH = PROJECT / "data" / "models" / "best.pt"
