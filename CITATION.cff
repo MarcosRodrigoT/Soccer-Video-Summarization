@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code or data, please cite the paper below (accepted in Multimedia Systems; DOI pending)."
 title: "Goal-Centered Soccer Highlights from Full-Length Broadcasts"
 repository-code: "https://github.com/MarcosRodrigoT/Soccer-Video-Summarization"
+license: MIT
 authors:
   - family-names: Rodrigo
     given-names: Marcos
